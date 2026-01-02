@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JS Daily Task</title>
+
+<link id="favicon" rel="icon" href="https://via.placeholder.com/16">
+
+<style>
+body { font-family: Arial; padding: 20px; }
+.box { width: 100px; height: 100px; background: lightblue; margin: 10px; }
+.hidden { display: none; }
+ol { color: purple; }
+table, td, th { border: 1px solid black; border-collapse: collapse; padding: 5px; }
+.nav li { display: inline; margin: 10px; cursor: pointer; }
+.nav .active { color: red; font-weight: bold; }
+.flex { display: flex; gap: 10px; }
+.flex div { background: lightgray; padding: 10px; }
+</style>
+</head>
+
+<body onload="alert('Welcome! Page Loaded')">
+
+<!-- 2 -->
+<p id="para">Change my color</p>
+<button onclick="para.style.color='red'">Change Color</button>
+
+<!-- 3 -->
+<input id="clearInput">
+<button onclick="clearInput.value=''">Clear</button>
+
+<!-- 4 -->
+<p>Year: <span id="year"></span></p>
+
+<!-- 5 -->
+<p id="p1">Paragraph 1</p>
+<p id="p2">Paragraph 2</p>
+<button onclick="p2.style.display='none'">Hide Paragraph</button>
+
+<!-- 6 -->
+<div id="widthDiv" class="box"></div>
+<button onclick="widthDiv.style.width='200px'">Increase Width</button>
+
+<!-- 7 -->
+<textarea id="ta" oninput="countChars()"></textarea>
+<p id="charCount"></p>
+
+<!-- 8 -->
+<form onsubmit="console.log(name.value);return false;">
+<input id="name"><button>Submit</button>
+</form>
+
+<!-- 9 -->
+<input type="checkbox" onchange="document.body.style.background=this.checked?'lightyellow':'white'"> Change BG
+
+<!-- 10 -->
+<p id="alignP">Align me</p>
+<button onclick="alignP.style.textAlign='center'">Center</button>
+
+<!-- 11 -->
+<ol>
+<li>One</li><li>Two</li>
+</ol>
+
+<!-- 12 -->
+<input id="lenInput">
+<button onclick="alert(lenInput.value.length)">Length</button>
+
+<!-- 13 -->
+<input type="password" id="pwd" oninput="msg.textContent=pwd.value==''?'Empty':''">
+<p id="msg"></p>
+
+<!-- 14 -->
+<input id="disabledInput" disabled>
+<button onclick="disabledInput.disabled=false">Enable</button>
+
+<!-- 15 -->
+<p class="group">Text1</p>
+<p class="group">Text2</p>
+<button onclick="document.querySelectorAll('.group').forEach(e=>e.style.fontSize='20px')">Change Size</button>
+
+<!-- 16 -->
+<p id="date"></p>
+
+<!-- 17 -->
+<div id="bgDiv" class="box"></div>
+<button onclick="bgDiv.style.background=bgDiv.style.background=='red'?'blue':'red'">Toggle BG</button>
+
+<!-- 18 -->
+<input id="showInput" oninput="showPara.textContent=this.value">
+<p id="showPara"></p>
+
+<!-- 19 -->
+<table>
+<tr><th>Name</th><th>Age</th></tr>
+<tr><td>A</td><td>20</td></tr>
+</table>
+
+<!-- 20 -->
+<div class="box" onmouseleave="alert('Mouse Left')"></div>
+
+<!-- 21 -->
+<button onclick="alert('Submitting')">Submit</button>
+
+<!-- 22 -->
+<p id="underline">Underline me</p>
+<button onclick="underline.style.textDecoration='underline'">Underline</button>
+
+<!-- 23 -->
+<textarea id="wordTa" oninput="wordCount.textContent=this.value.trim().split(/\s+/).length"></textarea>
+<p id="wordCount"></p>
+
+<!-- 24 -->
+<button onclick="document.querySelectorAll('p').forEach(p=>p.style.display='none')">Hide Paragraphs</button>
+
+<!-- 25 -->
+<input onkeydown="alert('Key Pressed')">
+
+<!-- 26 -->
+<input id="minLen">
+<button onclick="alert(minLen.value.length>=5?'Valid':'Too short')">Validate</button>
+
+<!-- 27 -->
+<button onclick="document.querySelectorAll('input').forEach(i=>i.value='')">Reset All</button>
+
+<!-- 28 -->
+<button onclick="document.querySelectorAll('button').forEach(b=>b.style.background='lightgreen')">Style Buttons</button>
+
+<!-- 29 -->
+<select onchange="selVal.textContent=this.value">
+<option>Red</option><option>Blue</option>
+</select>
+<p id="selVal"></p>
+
+<!-- 30 -->
+<script>
+document.oncontextmenu=()=>{alert('Right Click Disabled');return false;}
+</script>
+
+<!-- 31 -->
+<input id="age" onchange="localStorage.setItem('age',this.value)">
+<p id="showAge"></p>
+
+<!-- 32 -->
+<input oninput="this.value=this.value.replace(/[^a-z]/gi,'')">
+
+<!-- 33 -->
+<img id="img" src="https://via.placeholder.com/100">
+<button onclick="img.src=img.src.includes('100')?'https://via.placeholder.com/150':'https://via.placeholder.com/100'">Toggle Image</button>
+
+<!-- 34 -->
+<ul class="nav">
+<li onclick="setActive(this)">Home</li>
+<li onclick="setActive(this)">About</li>
+</ul>
+
+<!-- 35 -->
+<textarea maxlength="50"></textarea>
+
+<!-- 36 -->
+<input id="n1"><input id="n2">
+<button onclick="alert(Number(n1.value)+Number(n2.value))">Sum</button>
+
+<!-- 37 -->
+<button onclick="document.body.style.fontFamily='Courier New'">Change Font</button>
+
+<!-- 38 -->
+<input id="email">
+<button onclick="alert(email.value==''?'Empty Email':'OK')">Check</button>
+
+<!-- 39 -->
+<button onclick="window.scrollTo(0,0)">Scroll Top</button>
+
+<!-- 40 -->
+<p id="time"></p>
+
+<!-- 41 -->
+<form onsubmit="return this.elements[0].value!=''">
+<input><button>Submit</button>
+</form>
+
+<!-- 42 -->
+<button onclick="tbl.classList.toggle('hidden')">Hide/Show Table</button>
+
+<!-- 43 -->
+<script>
+window.onresize=()=>alert('Window resized');
+</script>
+
+<!-- 44 -->
+<input oninput="this.value=this.value.toLowerCase()">
+
+<!-- 45 -->
+<button onclick="widthDiv.style.height='200px'">Change Height</button>
+
+<!-- 46 -->
+<button onclick="alert(document.querySelectorAll('input').length)">Count Inputs</button>
+
+<!-- 47 -->
+<p onselect="alert('Text Selected')">Select me</p>
+
+<!-- 48 -->
+<div class="flex">
+<div>One</div><div>Two</div>
+</div>
+
+<!-- 49 -->
+<form onsubmit="alert('Validation Success');return false;">
+<input required><button>Submit</button>
+</form>
+
+<!-- 50 -->
+<button onclick="document.getElementById('favicon').href='https://via.placeholder.com/32'">Change Favicon</button>
+
+<script>
+year.textContent = new Date().getFullYear();
+date.textContent = new Date().toLocaleDateString('en-GB');
+showAge.textContent = localStorage.getItem('age');
+function countChars(){ charCount.textContent = ta.value.length; }
+function setActive(el){ document.querySelectorAll('.nav li').forEach(li=>li.classList.remove('active')); el.classList.add('active'); }
+setInterval(()=>time.textContent=new Date().toLocaleTimeString(),1000);
+</script>
+
+</body>
+</html>
